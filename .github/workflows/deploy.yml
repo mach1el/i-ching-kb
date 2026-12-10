@@ -9,6 +9,9 @@ on:
       - "scripts/**"
       - "deploy/**"
       - "deployment-template/**"
+      - "public/**"
+      - "tests/**"
+      - "research/**"
       - "index.html"
       - "package*.json"
       - "knip.json"
@@ -23,6 +26,9 @@ on:
       - "scripts/**"
       - "deploy/**"
       - "deployment-template/**"
+      - "public/**"
+      - "tests/**"
+      - "research/**"
       - "index.html"
       - "package*.json"
       - "knip.json"
@@ -42,11 +48,27 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      deploy: ${{ steps.deploy_changes.outputs.deploy }}
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           show-progress: false
+
+      - name: Identify deployment changes
+        id: deploy_changes
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -Eq '^(backend/|src/|scripts/|deploy/|deployment-template/|public/|index\.html$|package[^/]*\.json$|knip\.json$|tsconfig[^/]*\.json$|vite\.config\.ts$|\.github/workflows/deploy\.yml$)'; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Check whitespace
         if: github.event_name == 'pull_request'
@@ -64,6 +86,19 @@ jobs:
 
       - name: Install frontend dependencies
         run: npm ci
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        run: python -m pip install -r backend/requirements.txt
+
+      - name: Verify API contracts
+        run: npm run api:check
 
       - name: Audit dead code
         run: npm run audit:dead-code
@@ -86,26 +121,16 @@ jobs:
       - name: Build frontend
         run: npm run build
 
-      - name: Verify tests do not rewrite source files
-        run: test -z "$(git status --porcelain)"
-
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: backend/requirements.txt
-
-      - name: Install backend dependencies
-        run: python -m pip install -r backend/requirements.txt
-
       - name: Test backend
         working-directory: backend
         run: python -m unittest discover -s tests
 
+      - name: Verify tests do not rewrite source files
+        run: test -z "$(git status --porcelain)"
+
   release:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && needs.test.outputs.deploy == 'true'
     permissions:
       contents: read
     uses: st-mich43l/action-library/.github/workflows/build-push-deploy.yml@e9594acd93befdd1020ad06687ba05d03b14c80e
