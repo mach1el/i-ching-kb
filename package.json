@@ -48,6 +48,7 @@
     "research:trung-chau:post-correction-sensitivity": "tsx --tsconfig tsconfig.app.json src/scripts/trung-chau-post-correction-sensitivity.ts",
     "research:major-fortune-v1:readiness": "tsx --tsconfig tsconfig.app.json src/scripts/major-fortune-v1-readiness.ts",
     "research:major-fortune-v1:authority": "tsx --tsconfig tsconfig.app.json src/scripts/major-fortune-v1-authority.ts",
+    "research:major-fortune-v1:doctrine": "tsx --tsconfig tsconfig.app.json src/scripts/major-fortune-v1-doctrine.ts",
     "research:annual-axes-v012:sensitivity": "tsx --tsconfig tsconfig.app.json src/scripts/annual-axes-v012-research.ts sensitivity",
     "research:annual-axes-v012:ablation": "tsx --tsconfig tsconfig.app.json src/scripts/annual-axes-v012-research.ts ablation",
     "research:annual-axes-v012:audit": "tsx --tsconfig tsconfig.app.json src/scripts/annual-axes-v012-research.ts audit",
