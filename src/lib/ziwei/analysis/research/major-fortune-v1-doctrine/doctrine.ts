@@ -39,3 +39,29 @@ export function classifyClaim(claim: Claim, source: Source | undefined, school: 
   // No condition interpreter or independent expert review exists in this generation.
   return "CONDITIONS_UNRESOLVED";
 }
+
+/** Research-only tri-state condition adjudication. Facts must be supplied by the
+ * caller; missing facts never satisfy a condition, including an exception. */
+export interface ConditionalResearchClaim {
+  sourceId: string;
+  schoolScope: string;
+  temporalScope: string;
+  requiredFacts: string[];
+  exceptionFacts: string[];
+  numericDelta: null;
+}
+
+export function resolveConditionalClaim(
+  claim: ConditionalResearchClaim,
+  source: { id: string; verification: string },
+  context: { school: string; temporalScope: string; facts: Record<string, boolean | undefined>; contradictory: boolean },
+): string {
+  if (source.id !== claim.sourceId || source.verification !== "VERIFIED_PRIMARY") return "UNVERIFIED_SOURCE";
+  if (claim.schoolScope !== context.school && claim.schoolScope !== "classical-shared") return "SCHOOL_MISMATCH";
+  if (claim.temporalScope !== context.temporalScope) return "TEMPORAL_MISMATCH";
+  if (context.contradictory) return "CONTRADICTORY_EVIDENCE";
+  if (claim.requiredFacts.some((key) => context.facts[key] === false)) return "CONDITION_FALSE";
+  if (claim.exceptionFacts.some((key) => context.facts[key] === true)) return "EXCEPTION_APPLIES";
+  if ([...claim.requiredFacts, ...claim.exceptionFacts].some((key) => context.facts[key] === undefined)) return "CONDITIONS_UNRESOLVED";
+  return "ADMITTED";
+}
