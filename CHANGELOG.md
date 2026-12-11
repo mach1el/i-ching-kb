@@ -4,6 +4,8 @@
 
 ### Cải Thiện (Changed)
 
+- **Tử Vi**: Bổ sung nghiên cứu nguồn về sát tinh và cung vô chính diệu trong Đại Vận; nguồn và phạm vi phái còn cần thẩm định, không thay đổi kết quả luận.
+
 - **Tử Vi**: Bổ sung đầu mối văn bản cho nghiên cứu chính tinh và phụ tinh trong Đại Vận; các nguồn và phạm vi phái vẫn cần thẩm định, không thay đổi kết quả luận.
 - **Hạ tầng**: Bổ sung biểu tượng trang web cho tab trình duyệt và thiết bị di động, đồng thời tăng kiểm tra hợp đồng API trong CI.
 - **Tử Vi**: Bổ sung hồ sơ thẩm quyền và tiếp nhận bằng chứng hiện hành cho Đại Vận V1; cô lập định danh lịch sử, giữ rõ các nghĩa vụ nguồn mở và không thay đổi kết quả runtime.

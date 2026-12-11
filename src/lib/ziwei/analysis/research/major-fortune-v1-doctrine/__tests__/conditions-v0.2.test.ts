@@ -30,4 +30,3 @@ describe("conditional research adjudication", () => {
     }
   });
 });
-
