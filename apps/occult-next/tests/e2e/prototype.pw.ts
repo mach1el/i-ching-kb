@@ -153,7 +153,7 @@ test('both appearances pass axe in chart, reading and drawer states', async ({pa
  for (const theme of ['light','dark']) {
    await page.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption(theme);
    const chart = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
-   expect(chart.violations.map(v=>v.id)).toEqual([]);
+   expect(chart.violations, `chart accessibility in ${theme}`).toEqual([]);
  }
  await page.locator('.palace').first().click();
  await expect(page.getByRole('dialog')).toBeVisible();
@@ -168,10 +168,10 @@ test('both appearances pass axe in chart, reading and drawer states', async ({pa
 test('showcase and empty state axe in both themes', async ({page}) => {
  for (const path of ['/design-system','/tu-vi']) {
    await page.goto(path);
-   for (const theme of ['light','dark']) {
+   for (const theme of ['light','dark','light','dark']) {
      await page.getByRole('combobox',{name:'Giao diện',exact:true}).selectOption(theme);
      const report = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
-     expect(report.violations.map(v => v.id)).toEqual([]);
+     expect(report.violations, `accessibility on ${path} immediately after switching to ${theme}`).toEqual([]);
    }
  }
 });

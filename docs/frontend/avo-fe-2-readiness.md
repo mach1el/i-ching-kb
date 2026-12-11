@@ -14,6 +14,10 @@
 - A Chromium matrix captured ten requested viewport sizes in both themes; all had 12 palace buttons and no page-level horizontal overflow. This is not complete visual regression coverage. Light/dark export images were manually inspected for legible sample Vietnamese and supported Chinese characters, geometry and visible colored content.
 - The separate prototype image builds and serves `/`, `/tu-vi`, `/appearance.js`, the subset font and favicon; `/tu-vi/` redirects and unknown routes, including `/design-system`, return 404. Live backend proxy behavior remains untested.
 
+## CI follow-up
+
+The first PR workflow failed two Chromium axe checks during theme changes. A repeated-switch diagnostic reproduced a 3.11:1 transient button contrast while text and background colors animated. Color transitions were removed; border and transform motion remain. The browser suite now repeats immediate theme-switch scans and includes violation details in failures. The next GitHub Actions run must confirm the fix on the hosted runner.
+
 ## Remaining mandatory FE-2 work
 
 - A complete reusable component library and showcase for forms, menus, overlays, feedback, chart states and motion; the current showcase and upstream Button are an initial subset.
