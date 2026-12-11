@@ -4,6 +4,8 @@
 
 ### Cải Thiện (Changed)
 
+- **Tử Vi**: Cải thiện nền tảng giao diện thử nghiệm, bảng màu lá số và xuất ảnh theo giao diện sáng hoặc tối.
+
 - **Tử Vi**: Thử nghiệm không gian lá số mới với giao diện sáng, tối và theo hệ thống; phiên bản hiện tại vẫn hoạt động độc lập.
 
 - **Tử Vi**: Bổ sung nghiên cứu nguồn về sát tinh và cung vô chính diệu trong Đại Vận; nguồn và phạm vi phái còn cần thẩm định, không thay đổi kết quả luận.
