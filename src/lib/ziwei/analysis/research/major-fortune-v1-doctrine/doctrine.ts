@@ -57,7 +57,7 @@ export function resolveConditionalClaim(
   context: { school: string; temporalScope: string; facts: Record<string, boolean | undefined>; contradictory: boolean },
 ): string {
   if (source.id !== claim.sourceId || source.verification !== "VERIFIED_PRIMARY") return "UNVERIFIED_SOURCE";
-  if (claim.schoolScope !== context.school && claim.schoolScope !== "classical-shared") return "SCHOOL_MISMATCH";
+  if (claim.schoolScope === "unknown" || context.school === "unknown" || (claim.schoolScope !== context.school && claim.schoolScope !== "classical-shared")) return "SCHOOL_MISMATCH";
   if (claim.temporalScope !== context.temporalScope) return "TEMPORAL_MISMATCH";
   if (context.contradictory) return "CONTRADICTORY_EVIDENCE";
   if (claim.requiredFacts.some((key) => context.facts[key] === false)) return "CONDITION_FALSE";
