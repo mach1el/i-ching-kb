@@ -1,0 +1,112 @@
+/**
+ * The deployed application as a visitor meets it: SvelteKit plus the React routes,
+ * served by the production Nginx. Used on the CI image and again on production.
+ */
+import { test, expect, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+
+// Production sits behind a rate-limiting ingress; SITE_PACED=1 rehearses that over http.
+const paced = Boolean(process.env.SITE_PACED) || process.env.SITE_URL!.startsWith('https:');
+const problems = new WeakMap<Page, string[]>();
+
+test.beforeEach(({ page }) => {
+  const found: string[] = [];
+  problems.set(page, found);
+  page.on('console', (message) => { if (message.type() === 'error') found.push(`console: ${message.text()}`); });
+  page.on('pageerror', (error) => found.push(`exception: ${error.message}`));
+  page.on('response', (response) => { if (response.status() >= 400 && !response.url().includes('khong-co')) found.push(`${response.status()} ${response.url()}`); });
+});
+test.afterEach(async ({ page }) => {
+  // The ingress limits request rates; let the bucket refill between visits.
+  if (paced) await page.waitForTimeout(4_000);
+});
+const expectClean = (page: Page, allow = /$^/) => expect(problems.get(page)!.filter((p) => !allow.test(p))).toEqual([]);
+
+async function expectPng(page: Page, button: string) {
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: button }).click();
+  const bytes = await readFile((await (await pending).path())!);
+  expect(bytes.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+  expect(bytes.length).toBeGreaterThan(20_000);
+}
+
+test('home leads to a generated and exportable chart', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('câu chuyện');
+  await page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: 'Tử Vi' }).click();
+  await page.getByRole('button', { name: 'Lập lá số' }).click();
+  await expect(page.locator('.chart-grid .palace')).toHaveCount(12);
+  await expectPng(page, 'PNG');
+  expectClean(page);
+});
+
+test('the full Tử Vi application keeps its analysis, chat and export', async ({ page }) => {
+  await page.goto('/tu-vi');
+  await page.getByRole('link', { name: /Mở bản phân tích đầy đủ/ }).first().click();
+  await expect(page).toHaveURL(/\/legacy\/tu-vi$/);
+  await expect(page.getByRole('img', { name: /Lá số Tử Vi/ }).first()).toBeVisible();
+  await expect(page.locator('.chat-section').first()).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Cấu trúc 12 cung và sáu trục khí vận' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Module vận khí' })).toBeVisible();
+  await page.getByRole('radio', { name: 'Trung Châu' }).check({ force: true });
+  await expectPng(page, 'Tải ảnh PNG');
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'Trung Châu' })).toBeChecked();
+  await page.getByRole('link', { name: '← Void Occult' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('câu chuyện');
+  expectClean(page);
+});
+
+test('unmigrated pages work at their current URLs', async ({ page }) => {
+  for (const path of ['/bat-tu', '/bazi']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: 'Lá Số Bát Tự' })).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+  }
+  for (const path of ['/kinh-dich/luc-hao-co-ban', '/kinh-dich/luc-hao-nang-cao', '/kinh-dich/luc-hao-dai-thanh']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Về trang chủ Void Occult' })).toHaveAttribute('href', '/');
+  }
+  expectClean(page);
+});
+
+test('history, refresh and theme survive crossing between the applications', async ({ page }) => {
+  await page.goto('/tu-vi');
+  await page.getByRole('combobox', { name: 'Giao diện', exact: true }).selectOption('light');
+  const nav = page.getByRole('navigation', { name: 'Điều hướng chính' });
+  await nav.getByRole('link', { name: 'Bát Tự' }).click();
+  await expect(page.getByRole('heading', { name: 'Lá Số Bát Tự' })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Lá số Tử Vi' })).toBeVisible();
+  await page.goForward();
+  await expect(page.getByRole('heading', { name: 'Lá Số Bát Tự' })).toBeVisible();
+  await page.goto('/kinh-dich');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('link', { name: /Luận giải căn bản/ }).click();
+  await expect(page).toHaveURL(/\/kinh-dich\/luc-hao-co-ban$/);
+  expectClean(page);
+});
+
+test('mobile navigation reaches every area', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Điều hướng chính' });
+  await expect(nav.getByRole('link')).toHaveCount(4);
+  await nav.getByRole('link', { name: 'Kinh Dịch' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Thư viện');
+  await nav.getByRole('link', { name: 'Bát Tự' }).click();
+  await expect(page.getByRole('heading', { name: 'Lá Số Bát Tự' })).toBeVisible();
+  expectClean(page);
+});
+
+test('unknown addresses show a real not-found page', async ({ page }) => {
+  const response = await page.goto('/khong-co-trang-nay');
+  expect(response!.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1, name: 'Không tìm thấy trang' })).toBeVisible();
+  await page.getByRole('link', { name: 'Về trang chủ' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('câu chuyện');
+  // The 404 document itself is logged by the browser as a failed load.
+  expectClean(page, /404/);
+});
