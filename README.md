@@ -21,8 +21,10 @@ Frontend cho thư viện Kinh Dịch / Lục Hào, công cụ lập lá số T�
 - 🌐 Nginx chỉ phục vụ bundle frontend bên trong container; ingress và TLS do repo
   `../routing` quản lý
 
-Frontend được build thành artifact `dist/`. Container không còn mount hoặc public
-toàn bộ source repository, và không còn cấu hình/phụ thuộc Netlify.
+Image frontend production chứa hai ứng dụng tĩnh: SvelteKit
+(`apps/occult-next/`, mặc định) và React (`src/`, phục vụ dưới `/legacy/` cho các
+trang chưa chuyển đổi). Xem [kiến trúc](docs/frontend/avo-fe-3-architecture.md)
+và [CI/CD, rollback](docs/frontend/avo-fe-3-deployment.md).
 
 ## 📂 Cấu trúc
 
@@ -69,7 +71,7 @@ docs/research/             Historical research ADRs / baselines (may be SUPERSED
 backend/                   FastAPI, RAG, Gemini streaming (narrative — not scoring authority)
 deploy/
   frontend.Dockerfile      multi-stage build
-  nginx.conf               static server nội bộ + SPA fallback
+  nginx.conf               route contract: SvelteKit, /legacy/, proxy API, 404
 ```
 
 Chi tiết module diễn giải: [`src/lib/ziwei/analysis/README.md`](src/lib/ziwei/analysis/README.md)
@@ -165,17 +167,19 @@ Public qua central ingress (`../routing`): `apexvoid.net`, `fate.apexvoid.net`,
 và `void-occult.localhost` (HTTP-only cho local) đều có thể trỏ vào stack này
 trên network `routing`. Local host cũng publish `:5173` (Vite) và `:8000`.
 
-- `/` — trang chủ (`apexvoid-occult-frontend`)
-- `/tu-vi` — lá số Tử Vi + analysis modules (lazy-load)
-- `/bat-tu`, `/bazi` — Bát Tự
+- `/` — trang chủ (SvelteKit, `apexvoid-occult-frontend`)
+- `/tu-vi` — không gian lá số mới (SvelteKit)
+- `/legacy/tu-vi` — Tử Vi đầy đủ + analysis modules (React)
+- `/bat-tu`, `/bazi` — Bát Tự (React)
+- `/kinh-dich` — thư viện (SvelteKit)
 - `/kinh-dich/luc-hao-co-ban`
-- `/kinh-dich/luc-hao-nang-cao`
+- `/kinh-dich/luc-hao-nang-cao`, `/kinh-dich/luc-hao-dai-thanh` (React)
 - `/api/interpret` — Gemini streaming qua FastAPI (`apexvoid-occult-backend`)
 - `/health` — backend health (`apexvoid-occult-backend`)
 - `/api/debug/*` — bị ingress chặn (404) ở production
 
-Các URL `.html` / `/pages/...` cũ vẫn được `App.tsx` map tương thích để bookmark
-không gãy.
+Các URL `.html` / `/pages/...` cũ được Nginx chuyển hướng 301 để bookmark không
+gãy. Bảng route đầy đủ: [docs/frontend/avo-fe-3-navigation.md](docs/frontend/avo-fe-3-navigation.md).
 
 ## 🏛️ Ghi chú kiến trúc
 
@@ -183,7 +187,7 @@ không gãy.
   `localStorage`.
 - Engine Tử Vi được tách khỏi initial bundle và chỉ lazy-load khi mở `/tu-vi`.
 - Export ảnh dùng trực tiếp package `html-to-image`.
-- Nginx container dùng SPA fallback; central routing, hostname và TLS thuộc repo
-  `../routing`.
+- Nginx container trả 404 thật cho địa chỉ không tồn tại; central routing,
+  hostname và TLS thuộc repo `../routing`.
 - Tooling calibration / sensitivity / release gate nằm ở `src/scripts/` và
   `*/calibration/` — không chạy trên đường dẫn UI.
