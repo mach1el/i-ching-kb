@@ -1,0 +1,150 @@
+@media (max-width: 1199px) {
+  .workspace-grid,
+  .workspace-grid.form-closed {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .workspace-grid.form-closed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inspector {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .nav-shell {
+    height: 64px;
+    gap: 14px;
+  }
+  .nav-shell nav {
+    display: none;
+  }
+  .prototype-label {
+    display: none;
+  }
+  .brand {
+    font-size: 10px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 60px 0 50px;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 11vw, 58px);
+  }
+  .hero-note {
+    margin-top: 38px;
+  }
+  .celestial-art {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .section-heading {
+    display: block;
+  }
+  .section-heading p {
+    margin-top: 20px;
+  }
+  .discipline-grid {
+    grid-template-columns: 1fr;
+  }
+  .discipline {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    min-height: 270px;
+  }
+  .discipline:last-child {
+    border-bottom: 0;
+  }
+  .site-footer {
+    flex-direction: column;
+  }
+  .workspace {
+    padding-top: 25px;
+  }
+  .workspace-top {
+    align-items: end;
+  }
+  .workspace-top p {
+    max-width: 250px;
+  }
+  .workspace-grid,
+  .workspace-grid.form-closed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile {
+    padding: 20px;
+  }
+  .chart-header {
+    padding: 18px;
+  }
+  .chart-toolbar {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  .chart-scroll {
+    padding: 0 12px;
+  }
+  .chart-grid {
+    min-width: 680px;
+  }
+  .chart-hint {
+    padding-left: 12px;
+  }
+  .dialog-content {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 85dvh;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  .workspace-foot {
+    display: block;
+  }
+  .workspace-foot p {
+    margin-top: 8px;
+  }
+  .empty-chart {
+    min-height: 360px;
+  }
+  .reading-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .export-control button {
+    min-height: 44px;
+  }
+}
+.workspace-actions .outline-button {
+  white-space: nowrap;
+}
+.palace {
+  font-size: 11px;
+}
+.palace-name {
+  font-size: 11px;
+}
+.minor-stars {
+  font-size: 10px;
+}
+@media (max-width: 479px) {
+  .workspace-top {
+    flex-wrap: wrap;
+    align-items: start;
+  }
+  .workspace-top > div:first-child {
+    flex: 1 1 100%;
+  }
+  .workspace-top p {
+    max-width: none;
+  }
+  .workspace-actions {
+    width: 100%;
+  }
+  .workspace-actions .outline-button {
+    width: 100%;
+    justify-content: center;
+  }
+}

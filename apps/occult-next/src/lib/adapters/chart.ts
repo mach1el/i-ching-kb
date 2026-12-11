@@ -1,20 +1,30 @@
 import { getEngine } from '@/lib/ziwei/chart';
 import { parseZiweiCalculationInput } from '@/lib/ziwei/calculation-input';
-import type { BirthInput, ChartData, ChartPalace, School } from '@/types/chart';
+import { isAnnualStar, isBeneficStar, starTier } from '@/lib/ziwei/star-classification';
+import { correctedBrightness } from '@/lib/ziwei/analysis/knowledge/corrected-brightness';
+import type { BirthInput, ChartData, ChartPalace, ChartStar, ChartPhiFlow, School } from '@/types/chart';
 
-// Branch geometry follows the existing CompactChart; it is display geometry,
-// not a calculation of palace identity or star placement.
+/** Position matches the existing CompactChart geometry. */
 export const BRANCH_GRID: Record<string, [number, number]> = {
   'Tỵ': [1,1], 'Ngọ': [2,1], 'Mùi': [3,1], 'Thân': [4,1],
   'Thìn': [1,2], 'Dậu': [4,2], 'Mão': [1,3], 'Tuất': [4,3],
   'Dần': [1,4], 'Sửu': [2,4], 'Tý': [3,4], 'Hợi': [4,4]
 };
-export interface PalaceView { palace: ChartPalace; column: number; row: number; markers: string[] }
-export function chartView(data: ChartData): PalaceView[] {
+const BRANCH_HAN: Record<string,string> = { 'Tý':'子', 'Sửu':'丑', 'Dần':'寅', 'Mão':'卯', 'Thìn':'辰', 'Tỵ':'巳', 'Ngọ':'午', 'Mùi':'未', 'Thân':'申', 'Dậu':'酉', 'Tuất':'戌', 'Hợi':'亥' };
+const ELEMENT_TOKENS: Record<string,string> = { 'Mộc':'--element-moc', 'Hỏa':'--element-hoa', 'Thổ':'--element-tho', 'Kim':'--element-kim', 'Thủy':'--element-thuy' };
+const MUTAGEN_TOKENS: Record<string,string> = { 'Lộc':'--mutagen-loc', 'Quyền':'--mutagen-quyen', 'Khoa':'--mutagen-khoa', 'Kỵ':'--mutagen-ky' };
+export interface StarView { fact: ChartStar; brightness?: string; element: string; token: string | null; tier: 1 | 2 | 3; annual: boolean; benefic: boolean; }
+export interface PalaceView { palace: ChartPalace; column: number; row: number; markers: string[]; branchHan: string; stars: StarView[]; phiFlows: ChartPhiFlow[]; }
+export function starView(star: ChartStar, branch: string, school: School): StarView {
+  const element = getEngine(school)?.elementForStar(star.name) ?? '';
+  const mutagen = (star.source ?? '').endsWith('-mutagen') ? Object.keys(MUTAGEN_TOKENS).find(m => star.name.includes(m)) : undefined;
+  return { fact: star, brightness: correctedBrightness(star.name, branch, star.brightness), element, token: mutagen ? MUTAGEN_TOKENS[mutagen]! : ELEMENT_TOKENS[element] ?? null, tier: starTier(star), annual: isAnnualStar(star), benefic: isBeneficStar(star) };
+}
+export function chartView(data: ChartData, school: School = 'nam-phai'): PalaceView[] {
   return data.palaces.map((palace) => {
     const position = BRANCH_GRID[palace.branch];
     if (!position) throw new Error(`Unknown palace branch: ${palace.branch}`);
-    return { palace, column: position[0], row: position[1], markers: (data.voidMarkers ?? []).filter(m => m.branches.includes(palace.branch)).map(m => m.type) };
+    return { palace, column: position[0], row: position[1], branchHan: BRANCH_HAN[palace.branch] ?? '', phiFlows: (data.phiFlows ?? []).filter(flow => flow.source.index === palace.index), markers: (data.voidMarkers ?? []).filter(m => m.branches.includes(palace.branch)).map(m => m.type), stars: (palace.stars ?? []).map(star => starView(star, palace.branch, school)) };
   });
 }
 export function makeChart(input: BirthInput, school: School): ChartData {
