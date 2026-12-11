@@ -1,0 +1,38 @@
+name: Prototype frontend checks
+on:
+  pull_request:
+    paths:
+      - 'apps/occult-next/**'
+      - 'src/lib/**'
+      - 'src/types/**'
+      - 'src/api/**'
+      - 'src/generated/**'
+      - '.github/workflows/frontend-next.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/occult-next
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/occult-next/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prototype-browser-evidence
+          path: apps/occult-next/test-results/
+          if-no-files-found: ignore
