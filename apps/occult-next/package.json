@@ -1,6 +1,6 @@
 {
   "name": "@apexvoid/occult-next",
-  "version": "3.0.0-alpha.1",
+  "version": "3.0.0-alpha.2",
   "private": true,
   "type": "module",
   "engines": {
@@ -27,9 +27,12 @@
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/vite": "4.3.2",
     "bits-ui": "2.11.7",
+    "clsx": "2.1.1",
     "html-to-image": "1.11.13",
     "svelte": "5.60.2",
     "svelte-check": "4.7.9",
+    "tailwind-merge": "3.7.3",
+    "tailwind-variants": "4.1.0",
     "tailwindcss": "4.3.2",
     "typescript": "6.0.3",
     "vite": "8.4.2",
@@ -41,8 +44,5 @@
   "overrides": {
     "runed": "0.31.1",
     "svelte-toolbelt": "0.10.4"
-  },
-  "imports": {
-    "#lib/*": "./src/lib/*"
   }
 }

@@ -28,11 +28,14 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: node scripts/bundle-size.mjs > bundle-report.json
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npx playwright test
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: prototype-browser-evidence
-          path: apps/occult-next/test-results/
+          path: |
+            apps/occult-next/test-results/
+            apps/occult-next/bundle-report.json
           if-no-files-found: ignore

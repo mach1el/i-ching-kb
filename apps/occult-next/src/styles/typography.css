@@ -1,0 +1,20 @@
+/* OFL-1.1 Noto Serif TC subset; source and exact glyph list documented. */
+@font-face {
+  font-family: "Atelier CJK";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/noto-serif-tc-subset.woff2") format("woff2");
+  unicode-range:
+    U+4e11, U+4ea5, U+4eba, U+5348, U+536f, U+547d, U+56db, U+5730, U+5929,
+    U+5b50, U+5bc5, U+5df3, U+5fae, U+620c, U+6613, U+672a, U+67f1, U+7533,
+    U+7d2b, U+8eab, U+8fb0, U+9149;
+}
+.cjk,
+.orbit-center span,
+.discipline-glyph {
+  font-family: "Atelier CJK", "Noto Serif TC", serif;
+}
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
