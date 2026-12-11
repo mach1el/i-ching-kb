@@ -1,0 +1,48 @@
+{
+  "name": "@apexvoid/occult-next",
+  "version": "3.0.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.17"
+  },
+  "scripts": {
+    "dev": "vite dev --port 5175 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5175 --strictPort",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "benchmark": "node scripts/benchmark.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/lora": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@internationalized/date": "3.12.4",
+    "@lucide/svelte": "1.89.0",
+    "@playwright/test": "1.66.0",
+    "@sveltejs/adapter-static": "4.0.1",
+    "@sveltejs/kit": "3.5.2",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@tailwindcss/vite": "4.3.2",
+    "bits-ui": "2.11.7",
+    "html-to-image": "1.11.13",
+    "svelte": "5.60.2",
+    "svelte-check": "4.7.9",
+    "tailwindcss": "4.3.2",
+    "typescript": "6.0.3",
+    "vite": "8.4.2",
+    "vitest": "4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "26.1.0"
+  },
+  "overrides": {
+    "runed": "0.31.1",
+    "svelte-toolbelt": "0.10.4"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  }
+}
