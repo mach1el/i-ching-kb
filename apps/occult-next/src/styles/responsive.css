@@ -11,19 +11,6 @@
   }
 }
 @media (max-width: 767px) {
-  .nav-shell {
-    height: 64px;
-    gap: 14px;
-  }
-  .nav-shell nav {
-    display: none;
-  }
-  .prototype-label {
-    display: none;
-  }
-  .brand {
-    font-size: 10px;
-  }
   .hero {
     grid-template-columns: 1fr;
     gap: 10px;
@@ -56,17 +43,8 @@
   .discipline:last-child {
     border-bottom: 0;
   }
-  .site-footer {
-    flex-direction: column;
-  }
   .workspace {
     padding-top: 25px;
-  }
-  .workspace-top {
-    align-items: end;
-  }
-  .workspace-top p {
-    max-width: 250px;
   }
   .workspace-grid,
   .workspace-grid.form-closed {
@@ -117,9 +95,6 @@
     min-height: 44px;
   }
 }
-.workspace-actions .outline-button {
-  white-space: nowrap;
-}
 .palace {
   font-size: 11px;
 }
@@ -128,23 +103,4 @@
 }
 .minor-stars {
   font-size: 10px;
-}
-@media (max-width: 479px) {
-  .workspace-top {
-    flex-wrap: wrap;
-    align-items: start;
-  }
-  .workspace-top > div:first-child {
-    flex: 1 1 100%;
-  }
-  .workspace-top p {
-    max-width: none;
-  }
-  .workspace-actions {
-    width: 100%;
-  }
-  .workspace-actions .outline-button {
-    width: 100%;
-    justify-content: center;
-  }
 }

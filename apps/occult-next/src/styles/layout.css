@@ -68,19 +68,6 @@ select:focus-visible,
   padding-left: clamp(20px, 5vw, 76px);
   padding-right: clamp(20px, 5vw, 76px);
 }
-.site-header {
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
-}
-.nav-shell {
-  height: 76px;
-  max-width: 1600px;
-  margin: auto;
-  padding: 0 clamp(20px, 5vw, 76px);
-  display: flex;
-  align-items: center;
-  gap: clamp(28px, 5vw, 78px);
-}
 .brand {
   display: flex;
   align-items: center;
@@ -108,34 +95,6 @@ select:focus-visible,
 }
 .brand-mark svg {
   transform: rotate(-45deg);
-}
-nav {
-  display: flex;
-  gap: 34px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-}
-nav a:hover,
-.text-link:hover {
-  color: var(--accent);
-}
-.nav-right {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-.prototype-label,
-.eyebrow {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: var(--gold);
-}
-.prototype-label {
-  color: var(--faint);
-  font-size: 9px;
 }
 .theme-select {
   display: flex;
@@ -443,14 +402,4 @@ select {
 }
 .muted {
   color: var(--muted);
-}
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding: 28px clamp(20px, 5vw, 76px);
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  color: var(--faint);
-  font-size: 10px;
-  letter-spacing: 0.04em;
 }

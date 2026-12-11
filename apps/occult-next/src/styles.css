@@ -4,6 +4,7 @@
 @import "./styles/tokens.css";
 @import "./styles/themes.css";
 @import "./styles/layout.css";
+@import "./styles/shell.css";
 @import "./styles/workspace.css";
 @import "./styles/responsive.css";
 @import "./styles/motion.css";

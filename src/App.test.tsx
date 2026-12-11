@@ -1,12 +1,26 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { atmosphereClassFor } from "./App";
+import { atmosphereClassFor, normalizePath } from "./App";
 
 const globalStylesCss = readFileSync(
   resolve(process.cwd(), "src/styles.css"),
   "utf8",
 );
+
+describe("normalizePath", () => {
+  it("serves the full Tử Vi application under its legacy prefix", () => {
+    expect(normalizePath("/legacy/tu-vi")).toBe("/tu-vi");
+    expect(normalizePath("/legacy/tu-vi/")).toBe("/tu-vi");
+    expect(normalizePath("/legacy")).toBe("/");
+  });
+
+  it("leaves unmigrated routes at their current URLs", () => {
+    expect(normalizePath("/bat-tu/")).toBe("/bat-tu");
+    expect(normalizePath("/kinh-dich/luc-hao-co-ban")).toBe("/kinh-dich/luc-hao-co-ban");
+    expect(normalizePath("/legacy-notes")).toBe("/legacy-notes");
+  });
+});
 
 describe("atmosphereClassFor", () => {
   it("gives the home page full-intensity atmosphere", () => {

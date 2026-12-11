@@ -1,0 +1,394 @@
+/* Application shell: header, navigation, footer, page header and shared layout. */
+:root {
+  --header-h: 4.25rem;
+  --mobile-nav-h: 0rem;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  padding-top: env(safe-area-inset-top);
+  view-transition-name: app-header;
+}
+.app-header-inner {
+  min-height: var(--header-h);
+  max-width: 1600px;
+  margin: auto;
+  padding: 0 max(clamp(16px, 5vw, 76px), env(safe-area-inset-right)) 0 max(clamp(16px, 5vw, 76px), env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 4vw, 64px);
+}
+.app-header .brand {
+  min-height: var(--control-height);
+}
+.app-header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.theme-select select {
+  min-height: var(--control-height);
+}
+
+.desktop-nav {
+  display: flex;
+  gap: var(--space-2);
+}
+.desktop-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.desktop-nav a:hover {
+  color: var(--text);
+}
+.desktop-nav a[aria-current="page"] {
+  color: var(--text);
+}
+.desktop-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+.app-header .drawer-trigger,
+.mobile-nav {
+  display: none;
+}
+
+.mobile-nav a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 3.5rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mobile-nav a[aria-current="page"] {
+  color: var(--accent);
+}
+.mobile-nav a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 2.5rem;
+  height: 3px;
+  background: var(--accent);
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .app-header .drawer-trigger {
+    display: grid;
+  }
+  .desktop-nav {
+    display: none;
+  }
+}
+@media (max-width: 767.98px) {
+  :root {
+    --header-h: 3.5rem;
+    --mobile-nav-h: calc(3.5rem + 1px + env(safe-area-inset-bottom));
+  }
+  html {
+    scroll-padding-bottom: var(--mobile-nav-h);
+  }
+  body {
+    padding-bottom: var(--mobile-nav-h);
+  }
+  .desktop-nav {
+    display: none;
+  }
+  .app-header .brand {
+    font-size: 10px;
+  }
+  .mobile-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    view-transition-name: app-mobile-nav;
+  }
+}
+html {
+  scroll-padding-top: calc(var(--header-h) + var(--space-2));
+}
+
+.nav-drawer.dialog-content {
+  left: 0;
+  right: auto;
+  width: min(360px, 88vw);
+}
+.drawer-nav {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+}
+.drawer-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  padding: 0 var(--space-3);
+  border-left: 3px solid transparent;
+  font-weight: 700;
+}
+.drawer-nav a[aria-current="page"] {
+  border-left-color: var(--accent);
+  background: var(--selected);
+}
+.drawer-full {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+}
+.drawer-full span {
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+.route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 40;
+  background: var(--accent);
+  transform-origin: left;
+  animation: route-progress 1.2s var(--ease-standard) forwards;
+}
+@keyframes route-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-standard);
+}
+
+.app-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px clamp(20px, 5vw, 76px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--faint);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.page-header h1 {
+  font-family: "Lora Variable", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(30px, 3.3vw, 48px);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin: var(--space-2) 0;
+}
+.page-header h1 em {
+  font-weight: 400;
+  color: var(--accent);
+}
+.page-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.page-actions .outline-button {
+  white-space: nowrap;
+}
+.page-actions .details-toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.full-version {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+}
+.full-version strong,
+.full-version small {
+  display: block;
+}
+.full-version small {
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+.full-version:hover {
+  border-color: var(--accent);
+}
+.inline-link {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.library,
+.error-page {
+  padding-top: 40px;
+  padding-bottom: 80px;
+  container-type: inline-size;
+}
+.library-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+@container (min-width: 46rem) {
+  .library-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.library-list a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.library-list a:hover {
+  border-color: var(--accent);
+}
+.library-list strong {
+  font: 400 1.375rem/1.35 "Lora Variable", serif;
+}
+.library-han {
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--gold);
+}
+.library-description,
+.library-note,
+.error-page p {
+  color: var(--muted);
+}
+.library-note {
+  font-size: var(--text-caption);
+}
+.error-page {
+  min-height: 55vh;
+}
+.error-page h1 {
+  font: 500 clamp(30px, 4vw, 48px) "Lora Variable", serif;
+  margin: var(--space-4) 0;
+}
+.error-page .outline-button {
+  margin-top: var(--space-4);
+}
+
+/* Home cards that are links keep the card layout. */
+a.discipline:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* The analytical workspace follows its own panel width, not only the viewport. */
+.workspace-grid > .chart-panel {
+  container: chart / inline-size;
+}
+@container chart (max-width: 34rem) {
+  .chart-toolbar {
+    flex-wrap: wrap;
+  }
+}
+@container chart (min-width: 68rem) {
+  .chart-scroll .chart-grid {
+    grid-template-rows: repeat(4, minmax(168px, auto));
+  }
+  .chart-scroll .palace,
+  .chart-scroll .palace-name,
+  .chart-scroll .major-stars {
+    font-size: 0.8125rem;
+  }
+  .chart-scroll .palace-head,
+  .chart-scroll .minor-stars {
+    font-size: 0.6875rem;
+  }
+}
+.details-toggle {
+  display: none;
+}
+@media (min-width: 1200px) {
+  .details-toggle {
+    display: inline-flex;
+  }
+  .workspace-grid.details-closed {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+  .workspace-grid.form-closed.details-closed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 1700px) {
+  .workspace.wrap {
+    max-width: 1900px;
+  }
+  .workspace-grid {
+    grid-template-columns: 280px minmax(0, 1fr) 320px;
+  }
+}
+
+/* Primary controls stay comfortably tappable. */
+@media (pointer: coarse), (max-width: 767.98px) {
+  .mode-control button,
+  .export-control button,
+  .export-control select,
+  .reading-list button,
+  .text-link {
+    min-height: var(--control-height);
+  }
+}

@@ -425,6 +425,7 @@ export function ChartPage() {
       <div className="wrap">
         <nav className="topbar">
           <a href="/">← Void Occult</a>
+          <a href="/tu-vi">Không gian Tử Vi mới →</a>
         </nav>
 
         <header>
