@@ -36,8 +36,11 @@ function loading(content: ReactNode) {
   );
 }
 
-function normalizePath(pathname: string): string {
-  return pathname.replace(/\/+$/, "") || "/";
+// In production this app serves only the routes SvelteKit has not replaced. The
+// full Tử Vi application lives under /legacy/ until its modules migrate.
+export function normalizePath(pathname: string): string {
+  const trimmed = pathname.replace(/\/+$/, "") || "/";
+  return trimmed.replace(/^\/legacy(?=\/|$)/, "") || "/";
 }
 
 // Đường dẫn /pages/... cũ (trước khi thư mục pages/ bị xoá ở restructure) có thể

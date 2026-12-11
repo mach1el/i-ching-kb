@@ -1,8 +1,12 @@
 .git
 .gitignore
-node_modules
+**/node_modules
 dist
+apps/occult-next/build
+apps/occult-next/.svelte-kit
+apps/occult-next/test-results
+apps/occult-next/playwright-report
 backend/.env
-backend/.venv
-backend/__pycache__
+backend/.venv*
+**/__pycache__
 backend/.pytest_cache

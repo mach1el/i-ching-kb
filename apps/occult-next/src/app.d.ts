@@ -1,5 +1,6 @@
 import type { Appearance } from './lib/theme/theme';
 declare global {
+  const __APP_VERSION__: string;
   interface Window {
     occultAppearance: {
       get(): Appearance;

@@ -5,7 +5,7 @@
     "src/**/*.{ts,tsx,css}",
     "scripts/**/*.{ts,mjs}"
   ],
-  "ignore": ["src/generated/**"],
+  "ignore": ["src/generated/**", "apps/**"],
   "rules": {
     "dependencies": "error",
     "exports": "error",
