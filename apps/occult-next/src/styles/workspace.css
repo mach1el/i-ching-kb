@@ -496,6 +496,49 @@
 .analysis-actions, .analysis-list { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
 .analysis-list > span { border: 1px solid var(--border); padding: 8px; }
 .availability { padding: 20px; margin-top: 14px; }
-.availability > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.availability > div span { border: 1px solid var(--border); padding: 6px 9px; font-size: var(--text-caption); }
+.availability > .availability-status { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.availability > .availability-status > span { border: 1px solid var(--border); padding: 6px 9px; font-size: var(--text-caption); }
 .availability p { color: var(--muted); font-size: var(--text-caption); margin: 12px 0 0; }
+.advanced-analysis { margin: 20px 0; padding: 18px; border: 1px solid var(--border); }
+.advanced-analysis h3, .advanced-analysis h4 { color: var(--text); margin: 16px 0 8px; }
+.analysis-navigation, .timeline { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+.analysis-navigation button, .timeline button { min-height: 44px; border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 9px; }
+.analysis-navigation button:disabled { opacity: .55; }
+.timeline button { display: grid; gap: 5px; text-align: left; flex: 1 1 140px; }
+.timeline button.active { border-color: var(--accent); background: var(--selected); }
+.advanced-analysis details { margin-top: 14px; }
+.advanced-analysis dl { display: grid; grid-template-columns: max-content 1fr; gap: 5px 14px; margin: 14px 0; }
+.analysis-radar { display: block; width: min(100%, 480px); height: auto; margin: 12px auto; }
+.radar-grid { fill: none; stroke: var(--border); stroke-width: .5; }
+.radar-data { fill: none; stroke: var(--accent); stroke-width: 2; }
+.radar-point { fill: var(--accent); }
+.phi-choice { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; border: 1px solid var(--border); padding: 8px; margin: 6px 0; color: var(--text); background: var(--bg); }
+.palace.phi-source { box-shadow: inset 0 0 0 3px var(--accent); }
+.palace.phi-target { outline: 3px solid var(--gold); outline-offset: -5px; }
+.profile-errors { color: var(--error); font-size: 12px; }
+.profile-errors ul { padding-left: 18px; }
+.profile-advanced { color: var(--text); font-size: 12px; }
+.profile-advanced label { margin-top: 12px; }
+.profile-advanced p { color: var(--muted); line-height: 1.5; }
+.temporal-control { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 10px 20px; font-size: 12px; }
+.temporal-control button { border: 1px solid var(--border); min-height: 40px; padding: 6px 9px; background: var(--bg); color: var(--text); }
+.temporal-control button[aria-pressed="true"] { border-color: var(--accent); background: var(--selected); }
+.temporal-control button:disabled { opacity: .5; }
+.palace.temporal-focus { background: var(--selected); outline: 2px dotted var(--accent); outline-offset: -4px; }
+.score-track { display: block; height: 5px; width: 100%; background: var(--border); }
+.score-track > span { display: block; height: 100%; background: var(--accent); }
+.availability > div[hidden] { display: none; }
+.analysis-actions button[aria-pressed="true"] { border-color: var(--accent); background: var(--selected); }
+.transformation-details { margin: 8px 20px; color: var(--text); font-size: 12px; }
+.transformation-details h4 { margin: 10px 0 4px; }
+.transformation-details ul { padding-left: 18px; }
+.chart-grid:not(.export-chart) { position: relative; }
+.relationship-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+.relationship-overlay line { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .55; }
+.chart-center { position: relative; }
+.chart-metadata { position: relative; z-index: 1; background: var(--chart); }
+
+.timeline { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; padding-bottom: 8px; }
+.timeline button { flex: 0 0 160px; scroll-snap-align: start; }
+
+.radar-label { fill: var(--text); font-size: 7px; font-family: inherit; }
