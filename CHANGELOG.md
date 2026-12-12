@@ -10,6 +10,7 @@
 
 ### Sửa Lỗi (Fixed)
 
+- **Tử Vi**: Ảnh lá số xuất trên trình duyệt được kiểm tra độ ổn định phông chữ trước khi tải xuống.
 - **Tử Vi**: Xuất ảnh PNG trên giao diện mới nhanh hơn đáng kể.
 - **Hạ tầng**: Thay đổi của giao diện mới giờ được kiểm tra, đóng gói và triển khai tự động; triển khai lỗi được tự khôi phục về bản trước.
 - **Hạ tầng**: Địa chỉ không tồn tại trả về trang 404 thay vì trang chủ.
