@@ -2,7 +2,6 @@
   import { onMount, tick } from 'svelte';
   import type { ChartData, School } from '@/types/chart';
   import type { AnnualAxesResult } from '@/lib/ziwei/analysis/modules/annual-axes';
-  import type { AnnualAxesResult as MonthlyAnnualAxesResult } from '@/lib/ziwei/analysis/modules/annual-axes/types';
   import type { MonthlyFlowAnalysis } from '@/lib/ziwei/analysis/modules/monthly-flow/production';
   import { formatMonthViewLabel } from '@/components/ziwei/monthly-flow/labels';
   let { chart, school, timezone, getAnnual }: { chart: ChartData; school: School; timezone: number; getAnnual: () => Promise<AnnualAxesResult> } = $props();
@@ -40,9 +39,7 @@
       const { resolveMonthlyFlowProductionRoute } = await import('@/lib/ziwei/analysis/modules/monthly-flow/release-policy');
       const route = resolveMonthlyFlowProductionRoute(school);
       const annualResult = route.available ? await getAnnual() : undefined;
-      // The production adapter consumes only axis status/score and version metadata;
-      // its legacy type predates the released v0.11 result used by the React workspace.
-      const result = monthly.analyzeMonthlyFlow(chart, { school, annualAxesResult: annualResult as unknown as MonthlyAnnualAxesResult | undefined });
+      const result = monthly.analyzeMonthlyFlow(chart, { school, annualAxesResult: annualResult });
       const summaries = result.monthSummaries.map(m => ({ ...m, status: m.status === 'resolved' ? 'available' as const : m.status }));
       const options = { annualYear: result.annualYear ?? 0, school, monthSummaries: summaries, timezone };
       if (active) { analysis = result; current = monthly.resolveActualCurrentMonthKey(options); selected = monthly.resolveDefaultSelectedMonthKey(options); }

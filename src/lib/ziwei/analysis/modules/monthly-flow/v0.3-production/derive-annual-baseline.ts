@@ -1,4 +1,4 @@
-import type { AnnualAxesResult } from "../../annual-axes/types";
+import type { AnnualAxesResult } from "../../annual-axes/released-types";
 import type { AnnualBaselineProvenance } from "./types";
 
 export function deriveAnnualBaseline(
