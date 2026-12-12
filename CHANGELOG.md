@@ -4,11 +4,15 @@
 
 ### Thêm Mới (Added)
 
+- **Tử Vi**: Bổ sung điều hướng năm xem, thông tin trung tâm, đánh dấu cung liên hệ và xuất văn bản; phân tích gốc được hiển thị theo trạng thái phát hành hiện có.
+
 - **Tử Vi**: Giao diện mới trở thành trang chính tại `fate.apexvoid.net`, gồm trang chủ, không gian lá số và thư viện Kinh Dịch; điều hướng riêng cho điện thoại, máy tính bảng và máy tính.
 - **Tử Vi**: Bản phân tích đầy đủ hiện tại vẫn dùng được tại `/legacy/tu-vi` qua nút "Mở bản phân tích đầy đủ" (cần nhập lại thông tin sinh).
 - **Tử Vi**: Lá số đã lập được giữ lại khi chuyển trang trong giao diện mới.
 
 ### Sửa Lỗi (Fixed)
+
+- **Tử Vi**: Giữ riêng hồ sơ đang sửa và thông tin của lá số đã lập khi chuyển trang hoặc xuất dữ liệu.
 
 - **Tử Vi**: Ảnh lá số xuất trên trình duyệt được kiểm tra độ ổn định phông chữ trước khi tải xuống.
 - **Tử Vi**: Xuất ảnh PNG trên giao diện mới nhanh hơn đáng kể.

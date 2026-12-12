@@ -482,6 +482,19 @@
 }
 
 .export-frame { width: 920px; padding: 32px; background: var(--surface); color: var(--text); }
+.chart-metadata { display: flex; flex-direction: column; gap: 5px; text-align: center; line-height: 1.35; font-size: 12px; }
+.chart-metadata strong { font-size: 20px; }
+.draft-warning { color: var(--text); border: 1px solid var(--border); padding: 10px; }
+.year-control { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px; flex-wrap: wrap; }
+.year-control button { min-width: 44px; min-height: 44px; border: 1px solid var(--border); color: var(--text); background: var(--surface); border-radius: 8px; }
+.year-control input { width: 6rem; min-height: 44px; color: var(--text); background: var(--surface); border: 1px solid var(--border); padding: 6px; }
+.relationship-control { padding: 0 20px; color: var(--text); }
+.relationship-control p { font-size: 12px; line-height: 1.5; }
+.palace.related { outline: 2px dashed var(--gold); outline-offset: -3px; }
+.palace-temporal { color: var(--muted); font-size: 10px; line-height: 1.3; }
+.chart-toolbar, .export-control { flex-wrap: wrap; }
+.analysis-actions, .analysis-list { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.analysis-list > span { border: 1px solid var(--border); padding: 8px; }
 .availability { padding: 20px; margin-top: 14px; }
 .availability > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .availability > div span { border: 1px solid var(--border); padding: 6px 9px; font-size: var(--text-caption); }
