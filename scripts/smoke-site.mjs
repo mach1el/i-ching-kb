@@ -72,8 +72,8 @@ for (const deadline = Date.now() + waitSeconds * 1000; revision && Date.now() < 
   if ((await deployed())?.revision === revision) break;
 }
 
-const SVELTE = ["/", "/tu-vi", "/kinh-dich"];
-const LEGACY = ["/bat-tu", "/bazi", "/legacy/tu-vi", "/kinh-dich/luc-hao-co-ban", "/kinh-dich/luc-hao-nang-cao", "/kinh-dich/luc-hao-dai-thanh", "/tu-vi?x=1"];
+const SVELTE = ["/", "/tu-vi", "/bat-tu", "/kinh-dich"];
+const LEGACY = ["/legacy/bat-tu", "/legacy/tu-vi", "/kinh-dich/luc-hao-co-ban", "/kinh-dich/luc-hao-nang-cao", "/kinh-dich/luc-hao-dai-thanh", "/tu-vi?x=1"];
 const REDIRECTS = [
   ["/tu-vi/", 308, "/tu-vi"],
   ["/bat-tu/", 308, "/bat-tu"],
@@ -85,7 +85,9 @@ const REDIRECTS = [
   ["/index.html", 301, "/"],
   ["/tu-vi.html", 301, "/tu-vi"],
   ["/legacy/", 301, "/"],
-  ["/legacy/bat-tu", 301, "/bat-tu"],
+  ["/bazi", 308, "/bat-tu"],
+  ["/bazi?ref=1", 308, "/bat-tu?ref=1"],
+  ["/legacy/bazi", 308, "/legacy/bat-tu"],
 ];
 const NOT_FOUND = ["/khong-co-trang-nay", "/kinh-dich/khong-co", "/legacy/khong-co", "/design-system", "/404", "/404.html", "/200.html", "/.env", "/.git/config", "/_app/immutable/missing.js", "/legacy/assets/missing.js"];
 
@@ -100,14 +102,14 @@ for (const path of [...SVELTE, ...LEGACY.filter((p) => !p.includes("?"))]) {
   check(page.headers.get("x-content-type-options")?.includes("nosniff"), `${path}: missing nosniff`);
   check(page.headers.get("x-frame-options")?.includes("SAMEORIGIN"), `${path}: missing X-Frame-Options`);
   check(page.headers.get("referrer-policy")?.includes("strict-origin"), `${path}: missing Referrer-Policy`);
-  for (const [, url] of page.body.matchAll(/["']((?:\.{1,2}\/|\/)[^"'\s]*\.(?:js|css|ico|svg|png|woff2?))["']/g)) {
+  for (const [, url] of page.body.matchAll(/["']((?:\.{1,2}\/|\/)[^"'\s]*\.(?:js|css|ico|svg|png|otf|woff2?))["']/g)) {
     references.add(new URL(url, new URL(path, origin)).pathname);
   }
 }
 for (const path of LEGACY.filter((p) => p.includes("?"))) check((await get(path)).status === 200, `${path}: query string must not break the route`);
 
 // Follow imports and stylesheet URLs so that no lazily loaded file is missing.
-const MIME = { js: "javascript", css: "text/css", svg: "image/svg", png: "image/png", jpg: "image/jpeg", woff2: "font/woff2", woff: "font/woff", ico: "image/" };
+const MIME = { js: "javascript", css: "text/css", svg: "image/svg", png: "image/png", jpg: "image/jpeg", woff2: "font/woff2", woff: "font/woff", ico: "image/", otf: "font/" };
 const queue = [...references];
 for (let index = 0; index < queue.length; index++) {
   const path = queue[index];
@@ -125,7 +127,7 @@ for (let index = 0; index < queue.length; index++) {
     }
   }
   if (extension === "css") {
-    for (const [, url] of asset.body.matchAll(/url\(["']?([^"')]+\.(?:woff2?|png|jpg|svg))["']?\)/g)) nested.push(new URL(url, new URL(path, origin)).pathname);
+    for (const [, url] of asset.body.matchAll(/url\(["']?([^"')]+\.(?:woff2?|otf|png|jpg|svg))["']?\)/g)) nested.push(new URL(url, new URL(path, origin)).pathname);
   }
   for (const next of nested) if (!references.has(next)) queue.push((references.add(next), next));
 }

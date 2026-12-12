@@ -60,12 +60,12 @@ test('desktop navigation marks the current route and respects history', async ({
   await expect(current).toHaveText('Kinh Dịch');
 });
 
-test('unmigrated destinations are marked as separate documents', async ({ page }) => {
+test('native Bát Tự uses internal navigation and legacy fallback is separate', async ({ page }) => {
   await page.goto('/');
   for (const [name, href] of [['Bát Tự', '/bat-tu']] as const) {
     const link = nav(page).getByRole('link', { name });
     await expect(link).toHaveAttribute('href', href);
-    await expect(link).toHaveAttribute('rel', 'external');
+    await expect(link).not.toHaveAttribute('rel', 'external');
   }
   await page.goto('/tu-vi');
   await expect(page.locator('.full-version')).toHaveAttribute('href', '/legacy/tu-vi');

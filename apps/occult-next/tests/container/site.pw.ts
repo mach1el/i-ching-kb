@@ -57,12 +57,16 @@ test('the full Tử Vi application keeps its analysis, chat and export', async (
   expectClean(page);
 });
 
-test('unmigrated pages work at their current URLs', async ({ page }) => {
+test('native Bát Tự and legacy articles work at their URLs', async ({ page }) => {
   for (const path of ['/bat-tu', '/bazi']) {
     await page.goto(path);
-    await expect(page.getByRole('heading', { name: 'Lá Số Bát Tự' })).toBeVisible();
-    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await expect(page.getByRole('heading', { name: 'Lá số Bát Tự' })).toBeVisible();
+    await expect(page).toHaveURL(/\/bat-tu$/);
+    await page.getByRole('button', { name: 'Lập lá số', exact: true }).click();
+    await expect(page.getByRole('region', { name: 'Tứ Trụ' })).toBeVisible();
   }
+  await page.goto('/legacy/bat-tu');
+  await expect(page.getByRole('heading', { name: 'Lá Số Bát Tự' })).toBeVisible();
   for (const path of ['/kinh-dich/luc-hao-co-ban', '/kinh-dich/luc-hao-nang-cao', '/kinh-dich/luc-hao-dai-thanh']) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
@@ -76,11 +80,11 @@ test('history, refresh and theme survive crossing between the applications', asy
   await page.getByRole('combobox', { name: 'Giao diện', exact: true }).selectOption('light');
   const nav = page.getByRole('navigation', { name: 'Điều hướng chính' });
   await nav.getByRole('link', { name: 'Bát Tự' }).click();
-  await expect(page.getByRole('heading', { name: 'Lá Số Bát Tự' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lá số Bát Tự' })).toBeVisible();
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'Lá số Tử Vi' })).toBeVisible();
   await page.goForward();
-  await expect(page.getByRole('heading', { name: 'Lá Số Bát Tự' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lá số Bát Tự' })).toBeVisible();
   await page.goto('/kinh-dich');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -97,7 +101,7 @@ test('mobile navigation reaches every area', async ({ page }) => {
   await nav.getByRole('link', { name: 'Kinh Dịch' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Thư viện');
   await nav.getByRole('link', { name: 'Bát Tự' }).click();
-  await expect(page.getByRole('heading', { name: 'Lá Số Bát Tự' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lá số Bát Tự' })).toBeVisible();
   expectClean(page);
 });
 
