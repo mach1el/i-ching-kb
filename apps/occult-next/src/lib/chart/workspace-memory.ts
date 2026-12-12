@@ -4,9 +4,13 @@ import type { BirthInput, School } from '@/types/chart';
  * Keeps the workspace across in-app navigation. It lives only in this module, so
  * birth data is never written to storage or the URL and is gone on reload.
  */
+export interface ProfileContext { name: string; occupation: string; relationship: string }
+
 export interface WorkspaceMemory {
   input: BirthInput;
   school: School;
+  context?: ProfileContext;
+  analysisModule?: 'palace-overview' | 'annual-axes' | 'major-fortune' | 'monthly-flow' | null;
   generated: { input: BirthInput; school: School } | null;
   selected: number;
   mode: 'overview' | 'reading';
