@@ -1,8 +1,8 @@
-import { getDayPillar, getHourStem, getMonthStem, Pillar, STEM_POLARITY, STEMS, BRANCHES } from "../calendar/sexagenary";
+import { getDayPillar, getHourStem, getMonthStem, type Pillar, STEM_POLARITY, STEMS, BRANCHES } from "../calendar/sexagenary";
 import { civilClockDate, getHourBranch, getTrueSolarTime } from "../calendar/timezone";
 import { findExactTermJd, getMonthBranchAt } from "../calendar/solar-terms";
-import { BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
-import { BaziChart } from "./types";
+import { type BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
+import type { BaziChart } from "./types";
 
 /**
  * Lấy Can Chi năm, chú ý chuyển năm Bát Tự ở Lập Xuân.

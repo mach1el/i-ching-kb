@@ -1,5 +1,5 @@
 import { BRANCHES, STEM_POLARITY } from "../calendar/sexagenary";
-import { BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
+import { type BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
 
 const LIFE_STAGES = [
   "Trường Sinh", // 0

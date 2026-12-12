@@ -1,5 +1,5 @@
-import { Pillar } from "../calendar/sexagenary";
-import { BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
+import type { Pillar } from "../calendar/sexagenary";
+import { type BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
 import catalog from "./knowledge/symbolic-stars.v1.json";
 
 export interface SymbolicStar {

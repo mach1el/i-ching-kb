@@ -1,6 +1,6 @@
-import { Pillar } from "../calendar/sexagenary";
-import { BaziFullChart } from "./bazi-engine";
-import { BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
+import type { Pillar } from "../calendar/sexagenary";
+import type { BaziFullChart } from "./bazi-engine";
+import { type BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
 import { getAnnualPillar } from "./luck-pillars";
 import { getTenGod } from "./ten-gods";
 import { getLifeStage } from "./life-stages";

@@ -1,6 +1,6 @@
-import { BRANCHES, Pillar, STEMS } from "../calendar/sexagenary";
+import { BRANCHES, type Pillar, STEMS } from "../calendar/sexagenary";
 import { findExactTermJd, getSolarLongitude } from "../calendar/solar-terms";
-import { BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
+import { type BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
 import { getTenGod } from "./ten-gods";
 import { getLifeStage } from "./life-stages";
 

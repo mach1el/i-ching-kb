@@ -1,8 +1,8 @@
-import { BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
-import { ElementStrength } from "./element-strength";
+import { type BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
+import type { ElementStrength } from "./element-strength";
 import { normalizeEarthlyBranch } from "../calendar/domain-tokens";
 import {
-  Element,
+  type Element,
   ELEMENTS,
   getGeneratedByElement,
   getGeneratingElement,

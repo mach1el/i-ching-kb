@@ -1,16 +1,16 @@
 import { calculateBaziPillars } from "./pillars";
 import { getHiddenStems } from "./hidden-stems";
 import { getTenGod } from "./ten-gods";
-import { getLuckPillars, LuckPillar } from "./luck-pillars";
-import { BaziChart } from "./types";
-import { BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
+import { getLuckPillars, type LuckPillar } from "./luck-pillars";
+import type { BaziChart } from "./types";
+import { type BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
 import { getLifeStage } from "./life-stages";
 import { getNayin } from "./nayin";
 import { getVoids, isVoid } from "./voids";
 import { getConceptionPillar, getLifePalace } from "./derived-pillars";
-import { getSymbolicStars, SymbolicStar } from "./symbolic-stars";
-import { Pillar } from "../calendar/sexagenary";
-import { AnnualYear, getAnnualYears } from "./annual-years";
+import { getSymbolicStars, type SymbolicStar } from "./symbolic-stars";
+import type { Pillar } from "../calendar/sexagenary";
+import { type AnnualYear, getAnnualYears } from "./annual-years";
 import { buildCivilCalendarDisplay } from "./civil-display";
 
 export interface BaziPillarDetail {

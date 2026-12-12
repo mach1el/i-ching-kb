@@ -1,4 +1,4 @@
-import { BRANCHES, getMonthStem, Pillar, STEMS } from "../calendar/sexagenary";
+import { BRANCHES, getMonthStem, type Pillar, STEMS } from "../calendar/sexagenary";
 
 /**
  * Tính Thai Nguyên (Tháng thụ thai).
