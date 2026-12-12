@@ -125,7 +125,7 @@ test('the production workspace opens released analysis and preserves school rout
     await expect(page.getByRole('region', { name: region, exact: true })).toBeVisible();
   }
   await expect(page.getByRole('region', { name: 'Lưu Nguyệt', exact: true })).toContainText('0.3.0');
-  await page.getByLabel('Trường phái', { exact: true }).selectOption('trung-chau');
+  await page.getByRole('combobox', { name: 'Trường phái', exact: true }).selectOption('trung-chau');
   await page.getByRole('button', { name: 'Cập nhật lá số' }).click();
   await page.getByRole('button', { name: 'Xem Lưu Nguyệt', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Lưu Nguyệt', exact: true })).toContainText('chưa hỗ trợ trường phái Trung Châu');
