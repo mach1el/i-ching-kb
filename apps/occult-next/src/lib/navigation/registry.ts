@@ -25,7 +25,7 @@ export const PRIMARY_NAV: readonly NavItem[] = [
 export const FULL_TU_VI = {
   href: '/legacy/tu-vi',
   label: 'Mở bản phân tích đầy đủ',
-  modules: 'Cung tổng quan, lục trục năm, Đại Vận, Lưu Nguyệt và luận giải AI'
+  modules: 'Chi tiết phân tích còn đang chuyển đổi và luận giải AI'
 } as const;
 
 export const KINH_DICH_ARTICLES = [

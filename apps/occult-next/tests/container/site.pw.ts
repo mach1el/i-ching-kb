@@ -110,3 +110,24 @@ test('unknown addresses show a real not-found page', async ({ page }) => {
   // The 404 document itself is logged by the browser as a failed load.
   expectClean(page, /404/);
 });
+
+test('the production workspace opens released analysis and preserves school routing', async ({ page }) => {
+  await page.goto('/tu-vi');
+  await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Lập lá số' }).click();
+  for (const [button, region] of [
+    ['Xem tổng quan cung', 'Tổng quan cung thử nghiệm'],
+    ['Xem sáu trục năm', 'Sáu trục năm'],
+    ['Xem Đại Vận', 'Đại Vận'],
+    ['Xem Lưu Nguyệt', 'Lưu Nguyệt'],
+  ]) {
+    await page.getByRole('button', { name: button, exact: true }).click();
+    await expect(page.getByRole('region', { name: region, exact: true })).toBeVisible();
+  }
+  await expect(page.getByRole('region', { name: 'Lưu Nguyệt', exact: true })).toContainText('0.3.0');
+  await page.getByLabel('Trường phái', { exact: true }).selectOption('trung-chau');
+  await page.getByRole('button', { name: 'Cập nhật lá số' }).click();
+  await page.getByRole('button', { name: 'Xem Lưu Nguyệt', exact: true }).click();
+  await expect(page.getByRole('region', { name: 'Lưu Nguyệt', exact: true })).toContainText('chưa hỗ trợ trường phái Trung Châu');
+  expectClean(page);
+});

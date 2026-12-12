@@ -4,6 +4,9 @@
 
 ### Thêm Mới (Added)
 
+- **Tử Vi**: Xem các chu kỳ Đại Vận và Lưu Nguyệt theo trường phái hỗ trợ, cùng bằng chứng và tình trạng dữ liệu.
+- **Tử Vi**: Chọn các lớp thời gian, xem nguồn Tứ Hóa và khám phá liên hệ Phi Hóa trên lá số.
+
 - **Tử Vi**: Bổ sung điều hướng năm xem, thông tin trung tâm, đánh dấu cung liên hệ và xuất văn bản; phân tích gốc được hiển thị theo trạng thái phát hành hiện có.
 
 - **Tử Vi**: Giao diện mới trở thành trang chính tại `fate.apexvoid.net`, gồm trang chủ, không gian lá số và thư viện Kinh Dịch; điều hướng riêng cho điện thoại, máy tính bảng và máy tính.
@@ -20,6 +23,8 @@
 - **Hạ tầng**: Địa chỉ không tồn tại trả về trang 404 thay vì trang chủ.
 
 ### Cải Thiện (Changed)
+
+- **Tử Vi**: Cải thiện kiểm tra hồ sơ, điều hướng phân tích và biểu đồ cấu trúc cung, sáu trục năm.
 
 - **Tử Vi**: Cải thiện nền tảng giao diện thử nghiệm, bảng màu lá số và xuất ảnh theo giao diện sáng hoặc tối.
 
