@@ -1,5 +1,5 @@
 import type { ChartData } from "@/types/chart";
-import type { AnnualAxesResult } from "../../annual-axes/types";
+import type { AnnualAxesResult } from "../../annual-axes/released-types";
 
 import { createMonthlyCalculationProvider } from "../create-monthly-calculation-provider";
 import { buildV02Result } from "../v0.2/resolve-month-contexts";

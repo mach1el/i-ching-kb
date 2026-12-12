@@ -1,4 +1,4 @@
-import { BaziFullChart } from "./bazi-engine";
+import type { BaziFullChart } from "./bazi-engine";
 import { calculateElementStrength } from "./element-strength";
 import { determineYongShen } from "./yong-shen";
 

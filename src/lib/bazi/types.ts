@@ -1,4 +1,4 @@
-import { Pillar } from "../calendar/sexagenary";
+import type { Pillar } from "../calendar/sexagenary";
 
 export interface BaziChart {
   year: Pillar;

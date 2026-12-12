@@ -17,7 +17,7 @@ export interface NavItem {
 export const PRIMARY_NAV: readonly NavItem[] = [
   { id: 'home', label: 'Trang chủ', href: '/', owner: 'svelte', alsoActiveOn: [] },
   { id: 'tu-vi', label: 'Tử Vi', href: '/tu-vi', owner: 'svelte', alsoActiveOn: ['/legacy/tu-vi'] },
-  { id: 'bat-tu', label: 'Bát Tự', href: '/bat-tu', owner: 'legacy', alsoActiveOn: ['/bazi'] },
+  { id: 'bat-tu', label: 'Bát Tự', href: '/bat-tu', owner: 'svelte', alsoActiveOn: ['/bazi', '/legacy/bat-tu'] },
   { id: 'kinh-dich', label: 'Kinh Dịch', href: '/kinh-dich', owner: 'svelte', alsoActiveOn: [] }
 ];
 

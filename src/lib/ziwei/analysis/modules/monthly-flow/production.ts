@@ -1,5 +1,5 @@
 import type { ChartData, School as ZiweiSchool } from "@/types/chart";
-import type { AnnualAxesResult } from "../annual-axes/types";
+import type { AnnualAxesResult } from "../annual-axes/released-types";
 
 import { analyzeMonthlyFlowProductionV03 } from "./v0.3-production/analyze-production";
 import type { MonthlyFlowV03ProductionAnalysis } from "./v0.3-production/types";

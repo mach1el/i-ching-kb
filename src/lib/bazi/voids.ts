@@ -1,4 +1,4 @@
-import { BRANCHES, Pillar, STEMS } from "../calendar/sexagenary";
+import { BRANCHES, type Pillar, STEMS } from "../calendar/sexagenary";
 
 /**
  * Tính Không Vong (Tuần Không) của một trụ (thường là Trụ Ngày).

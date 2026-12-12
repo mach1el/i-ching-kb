@@ -1,6 +1,6 @@
-import { BaziFullChart } from "./bazi-engine";
-import { BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
-import { Element, ELEMENTS, getElement, getGeneratedByElement } from "./elements";
+import type { BaziFullChart } from "./bazi-engine";
+import { type BaziConventions, DEFAULT_CONVENTIONS } from "./conventions";
+import { type Element, ELEMENTS, getElement, getGeneratedByElement } from "./elements";
 
 interface ElementStrengthBreakdownItem {
   source: string; // "Thiên Can Năm", "Bản khí Chi Tháng", v.v.
