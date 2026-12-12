@@ -1,4 +1,4 @@
-import { Pillar } from "../calendar/sexagenary";
+import type { Pillar } from "../calendar/sexagenary";
 
 /**
  * Lục thập hoa giáp Nạp Âm (60 mệnh)
