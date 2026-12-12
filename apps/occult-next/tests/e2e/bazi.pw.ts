@@ -11,12 +11,20 @@ test('generates the existing Lập Xuân fixture and preserves a separate draft'
   await page.getByRole('combobox', { name: 'Giờ sinh', exact: true }).selectOption('Thân');
   await page.getByRole('combobox', { name: 'Giới tính', exact: true }).selectOption('M');
   await page.getByRole('button', { name: 'Lập lá số', exact: true }).click();
+  await expect(page.getByRole('region', { name: 'Thông tin lịch' })).toContainText('Thời điểm tính (UTC): 2024-02-04 09:00:00 UTC');
   const pillars = page.getByRole('region', { name: 'Tứ Trụ' });
   await expect(pillars).toContainText('Giáp'); await expect(pillars).toContainText('Thìn');
   await expect(pillars).toContainText('Bính'); await expect(pillars).toContainText('Mậu'); await expect(pillars).toContainText('Canh');
+  // Existing bazi-engine.test.ts independently specifies these facts for this fixture.
+  await expect(pillars).toContainText('Phú Đăng Hoả');
+  await expect(pillars).toContainText('Bình Địa Mộc');
+  await expect(pillars).toContainText('Thất Sát');
+  await expect(pillars).toContainText('Thiên Ấn');
+  await expect(pillars).toContainText('Thực Thần');
   await expect(page.getByRole('region', { name: 'Ngũ Hành và Dụng Thần' })).toContainText('0–100%');
   await page.getByRole('button', { name: /Trụ Tháng/ }).click();
   await expect(page.getByLabel('Chi tiết trụ')).toContainText('Bính Dần');
+  await expect(page.getByLabel('Chi tiết trụ')).toContainText('Lộc Thần');
   await page.getByRole('combobox', { name: 'Múi giờ', exact: true }).selectOption('8');
   await expect(page.getByText(/Hồ sơ đã thay đổi nhưng chưa áp dụng/)).toBeVisible();
   await page.getByRole('link', { name: /Trang chủ/ }).first().click();
