@@ -7,7 +7,7 @@ import type { BirthInput, School } from '@/types/chart';
 export interface WorkspaceMemory {
   input: BirthInput;
   school: School;
-  generated: boolean;
+  generated: { input: BirthInput; school: School } | null;
   selected: number;
   mode: 'overview' | 'reading';
 }
@@ -15,3 +15,14 @@ export interface WorkspaceMemory {
 let saved: WorkspaceMemory | null = null;
 export const rememberWorkspace = (value: WorkspaceMemory): void => { saved = value; };
 export const recallWorkspace = (): WorkspaceMemory | null => saved;
+
+/** Normalize numeric form bindings without accepting invalid calculation data. */
+export function normalizeDraft(input: BirthInput): BirthInput {
+  return { ...input, timezone: String(input.timezone ?? ''), annualYear: String(input.annualYear ?? '') };
+}
+
+export function hasUnappliedChanges(draft: BirthInput, school: School, generated: WorkspaceMemory['generated']): boolean {
+  if (!generated) return false;
+  const normalized = normalizeDraft(draft);
+  return school !== generated.school || (Object.keys(normalized) as Array<keyof BirthInput>).some((key) => normalized[key] !== generated.input[key]);
+}
